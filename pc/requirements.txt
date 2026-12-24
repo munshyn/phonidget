@@ -1,0 +1,9 @@
+psutil>=7.2
+pycaw>=20251023
+comtypes>=1.4
+sounddevice>=0.5
+numpy>=2.2
+av>=17.0
+pyvirtualcam>=0.15
+pystray>=0.19.5
+Pillow>=12.0

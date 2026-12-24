@@ -1,0 +1,10 @@
+# Private: the saved Discord sign-in, and a script for one particular phone
+.discord
+enable-phone-modem.cmd
+
+# Made on each PC
+.venv/
+__pycache__/
+phone/build/
+*.log
+*.log.old
