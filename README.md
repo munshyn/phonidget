@@ -114,3 +114,7 @@ keytool -genkeypair -keystore "$HOME\.android\debug.keystore" -storepass android
 
 Phonidget uses [VB-CABLE](https://vb-audio.com/Cable/) by VB-Audio, which is donationware, and the virtual camera from
 [OBS Studio](https://obsproject.com/). Neither is included here. It is not affiliated with Discord, VB-Audio or OBS.
+
+## License
+
+[MIT](LICENSE)
