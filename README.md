@@ -12,46 +12,59 @@ Turn an old Android phone into a USB panel for your Windows PC.
 
 Everything travels over the USB cable. The phone needs no Wi-Fi, SIM or account.
 
-## What you need
+## Set up
 
-| | Needed for | Get it |
+You need Windows 10 or 11 (64-bit), a phone with Android 9 or newer, and a USB **data** cable.
+
+1. On GitHub, choose **Code > Download ZIP** and extract it to a folder you will keep.
+2. Double-click **`setup.cmd`** and follow the questions. If Windows warns about an unknown publisher, choose
+   **More info > Run anyway**.
+
+Setup skips what you already have, so it is safe to run again. It does this:
+
+| | Needed for | How |
 |---|---|---|
-| Windows 10 or 11, 64-bit | everything | |
-| Android 9 or newer, and a USB **data** cable | everything | |
-| Python 3.10 or newer | everything | `winget install Python.Python.3.12` |
-| adb (Android platform tools) | everything | `winget install Google.PlatformTools` |
-| [VB-CABLE](https://vb-audio.com/Cable/) | phone as microphone | Installer on their site. Restart the PC afterwards |
-| [OBS Studio](https://obsproject.com/) | phone as webcam | `winget install OBSProject.OBSStudio` |
+| Python 3.10 or newer | everything | Installed for you |
+| adb (Android platform tools) | everything | Installed for you |
+| The phone app | everything | Installed for you, after you turn on USB debugging. Setup shows how |
+| [OBS Studio](https://obsproject.com/) | phone as webcam | Installed for you if you say yes |
+| [VB-CABLE](https://vb-audio.com/Cable/) | phone as microphone | Setup opens the page and you install it. Restart the PC afterwards |
+| Discord sign-in | Discord on the panel | Setup walks you through it if you say yes |
 
-VB-CABLE and OBS are optional: without them only that button stops working. OBS never has to be open,
-because Phonidget only uses the virtual camera that comes with it.
+OBS never has to be open, because Phonidget only uses the virtual camera that comes with it. Android asks for
+permission the first time you tap **Phone mic** or **Webcam**.
 
 Phonidget has been tested on one phone so far, a Sony Xperia XZ3 with Android 10, and on Windows 11.
 
-## Set up
+To **update**, download the new version over the old folder, run `setup.cmd` again, then restart Phonidget from its tray icon.
+To **remove** it, choose *Quit* on the tray icon, run the command below in this folder, then delete the folder and uninstall
+the phone app.
 
-1. **Install the programs** from the table above. Open a new terminal afterwards so Windows finds them.
-2. **Allow USB debugging on the phone.** In Settings > About phone, tap *Build number* seven times. Then turn on
-   *USB debugging* in Developer options, plug the phone in, and accept the question on its screen.
-3. **Put the app on the phone.** Download `Phonidget.apk` from this repository's Releases page, or
-   [build it](#build-the-phone-app), then run:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-shortcuts.ps1 -Remove
+```
+
+<details>
+<summary>Set it up by hand instead</summary>
+
+1. Install the programs, then open a new terminal so Windows finds them:
    ```powershell
-   adb install Phonidget.apk
+   winget install Python.Python.3.12
+   winget install Google.PlatformTools
+   winget install OBSProject.OBSStudio
    ```
-4. **Start Phonidget with Windows.** In this folder, run:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install-shortcuts.ps1
-   ```
-   Then open **Phonidget** from the Start menu. The first run of the script downloads the Python packages, about a minute.
-   To undo it, add `-Remove`.
+2. On the phone, tap *Build number* seven times in Settings > About phone. Turn on *USB debugging* in Developer options,
+   plug the phone in, and accept the question on its screen.
+3. Download `Phonidget.apk` from the Releases page, or [build it](#build-the-phone-app), then run `adb install Phonidget.apk`.
+4. Run `powershell -ExecutionPolicy Bypass -File .\install-shortcuts.ps1`, then open **Phonidget** from the Start menu.
 
-The panel opens on the phone by itself. Android asks for permission the first time you tap **Phone mic** or **Webcam**.
+To run it in a window, for example to see messages, use `start-phonidget.cmd`.
 
-To run it in a window instead, for example to see messages, use `start-phonidget.cmd`.
+</details>
 
 ### Connect Discord (optional)
 
-Run `setup-discord.cmd` and follow the steps. You register your own free application in Discord's Developer Portal,
+Setup offers this, or run `setup-discord.cmd` later. You register your own free application in Discord's Developer Portal,
 because Discord limits this kind of access to an application's owner and its testers. It takes about 3 minutes, once.
 
 ## Use
